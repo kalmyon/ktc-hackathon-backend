@@ -6,6 +6,8 @@ import (
 
 	"db/controller"
 	"db/dao"
+
+	"os"
 )
 
 func handler(w http.ResponseWriter, r *http.Request) {
@@ -27,9 +29,13 @@ func main() {
 	// ③ Ctrl+CでHTTPサーバー停止時にDBをクローズする
 	dao.CloseDBWithSysCall()
 
-	// 3000番ポートでリクエストを待ち受ける
+	port:= os.Getenv("PORT")
+	if port == "" {
+		port = "8080" // デフォルトのポート番号
+	}
+	// 環境変数で与えられたポートでリクエストを待ち受ける
 	log.Println("Listening...")
-	if err := http.ListenAndServe(":3000", nil); err != nil {
+	if err := http.ListenAndServe(":" + port, nil); err != nil {
 		log.Fatal(err)
 	}
 }
