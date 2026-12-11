@@ -11,7 +11,6 @@ import (
 	"db/model"
 
 	_ "github.com/go-sql-driver/mysql"
-	"github.com/joho/godotenv"
 )
 
 // ① GoプログラムからMySQLへ接続
@@ -19,11 +18,7 @@ var db *sql.DB
 
 // init関数はmain関数の実行前に自動実行される
 func init() {
-	// ①-1
-	err := godotenv.Load(".env")
-	if err != nil {
-		log.Fatalf("Error loading env target")
-	}
+
 // DB接続のための準備
     mysqlUser := os.Getenv("MYSQL_USER")
     mysqlPwd := os.Getenv("MYSQL_PWD")
